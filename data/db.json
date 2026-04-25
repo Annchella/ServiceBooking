@@ -1,0 +1,110 @@
+{
+  "users": [
+    {
+      "id": "user-demo",
+      "name": "Demo User",
+      "email": "demo@ohoman.local",
+      "password": "demo123",
+      "location": "Koramangala"
+    }
+  ],
+  "providers": [
+    {
+      "id": "provider-1",
+      "name": "BrightFix Electricals",
+      "service": "Electrician",
+      "rating": 4.9,
+      "distanceKm": 1.2,
+      "availableNow": true,
+      "price": 499,
+      "etaMinutes": 25,
+      "location": "Koramangala",
+      "description": "Switchboard repair, wiring checks, fan installation, and emergency electrical support."
+    },
+    {
+      "id": "provider-2",
+      "name": "SafeWire Home Care",
+      "service": "Electrician",
+      "rating": 4.6,
+      "distanceKm": 3.4,
+      "availableNow": false,
+      "price": 399,
+      "etaMinutes": 55,
+      "location": "Indiranagar",
+      "description": "Certified electricians for inspections, appliance points, lighting, and minor fixes."
+    },
+    {
+      "id": "provider-3",
+      "name": "AquaFlow Plumbing",
+      "service": "Plumber",
+      "rating": 4.8,
+      "distanceKm": 0.9,
+      "availableNow": true,
+      "price": 449,
+      "etaMinutes": 20,
+      "location": "BTM Layout",
+      "description": "Leak repairs, tap replacement, clogged drains, bathroom fittings, and pipe maintenance."
+    },
+    {
+      "id": "provider-4",
+      "name": "PipePulse Services",
+      "service": "Plumber",
+      "rating": 4.4,
+      "distanceKm": 4.1,
+      "availableNow": true,
+      "price": 349,
+      "etaMinutes": 40,
+      "location": "HSR Layout",
+      "description": "Reliable plumbing support for kitchens, bathrooms, water tanks, and drainage issues."
+    },
+    {
+      "id": "provider-5",
+      "name": "SparkleNest Cleaning",
+      "service": "Cleaning",
+      "rating": 4.7,
+      "distanceKm": 2.5,
+      "availableNow": true,
+      "price": 699,
+      "etaMinutes": 35,
+      "location": "Koramangala",
+      "description": "Deep cleaning for homes, kitchens, bathrooms, sofa care, and move-in preparation."
+    },
+    {
+      "id": "provider-6",
+      "name": "TidyTrail Crew",
+      "service": "Cleaning",
+      "rating": 4.3,
+      "distanceKm": 5.2,
+      "availableNow": false,
+      "price": 599,
+      "etaMinutes": 70,
+      "location": "Jayanagar",
+      "description": "Scheduled home cleaning, dusting, floor care, and sanitization services."
+    },
+    {
+      "id": "provider-7",
+      "name": "CoolAir Appliance Works",
+      "service": "AC Repair",
+      "rating": 4.5,
+      "distanceKm": 2.1,
+      "availableNow": true,
+      "price": 799,
+      "etaMinutes": 30,
+      "location": "Indiranagar",
+      "description": "AC inspection, gas refill coordination, filter cleaning, cooling checks, and servicing."
+    },
+    {
+      "id": "provider-8",
+      "name": "QuickCare Carpentry",
+      "service": "Carpenter",
+      "rating": 4.6,
+      "distanceKm": 3.8,
+      "availableNow": true,
+      "price": 549,
+      "etaMinutes": 45,
+      "location": "Whitefield",
+      "description": "Furniture repair, shelf installation, lock fitting, door alignment, and small custom work."
+    }
+  ],
+  "bookings": []
+}
