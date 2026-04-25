@@ -1,75 +1,126 @@
-# OhoMAN Service Discovery & Booking
+# OhoMAN Service Booking Platform
 
-Mini working module for the OhoMAN candidate assignment. Users can search nearby service providers, sort/filter results, view details, and confirm a booking.
+Production-style full-stack implementation for OhoMAN with a React frontend and Node.js + MongoDB backend.
+
+## Stack
+
+- Frontend: React (Vite), React Router
+- Backend: Node.js, Express
+- Database: MongoDB, Mongoose
+- Auth: JWT + bcrypt
 
 ## Features
 
-- Manual location input
-- Service selection: Electrician, Plumber, Cleaning, AC Repair, Carpenter
-- Provider list with name, service, rating, distance, ETA, availability, and price
-- Booking details modal with confirm booking flow
-- Basic login/signup
-- Sort by distance or rating
-- Available Now filter
-- Node.js backend with local JSON persistence
-
-## Tech Stack
-
-- Frontend: React 18, HTML, CSS
-- Backend: Node.js HTTP server
-- Storage: Local JSON file at `data/db.json`
-
-This project intentionally avoids external npm dependencies so reviewers can run it quickly.
-
-## Setup
-
-```bash
-npm start
-```
-
-Open:
-
-```text
-http://localhost:3000
-```
-
-## Demo Login
-
-```text
-Email: demo@ohoman.local
-Password: demo123
-```
-
-You can also create a new account from the signup tab.
-
-## API Endpoints
-
-```text
-GET  /api/providers?location=Koramangala&service=Electrician&sortBy=distance&availableNow=false
-POST /api/signup
-POST /api/login
-POST /api/bookings
-GET  /api/bookings?userId=user-demo
-```
+- Service discovery by location and category
+- Sort by distance, rating, or price
+- "Available now" filter
+- Provider details page
+- Booking form with date, slot, address, and notes
+- User signup/login
+- Protected "My Bookings" dashboard with status filter
 
 ## Project Structure
 
 ```text
 .
-├── data/
-│   └── db.json
-├── public/
-│   ├── app.js
-│   ├── index.html
+├── web/                         # React frontend source
+│   ├── components/
+│   ├── context/
+│   ├── lib/
+│   ├── pages/
+│   ├── App.jsx
+│   ├── main.jsx
 │   └── styles.css
-├── server.js
-├── package.json
-└── README.md
+├── src/                         # Express + MongoDB backend source
+│   ├── config/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── seed/
+│   └── utils/
+├── index.html                   # Vite entry
+├── server.js                    # API server + production static serving
+├── vite.config.mjs
+├── .env.example
+└── package.json
 ```
 
-## Notes For Evaluation
+## Environment
 
-- The backend stores users, providers, and bookings in `data/db.json`.
-- Provider search supports service, location, availability, and sorting.
-- Booking confirmation persists a booking and shows it in the recent bookings panel.
-- Passwords are plain text because this is a small assignment module. In production, they should be hashed and protected with session/JWT authentication.
+Create `.env` from `.env.example`:
+
+```env
+PORT=3000
+MONGODB_URI=mongodb://127.0.0.1:27017/ohoman_service_booking
+JWT_SECRET=replace-with-a-long-random-secret
+```
+
+## Install
+
+```bash
+npm install
+```
+
+## Seed Data
+
+```bash
+npm run seed
+```
+
+Seeds:
+- Provider catalog
+- Demo user:
+  - Email: `demo@ohoman.local`
+  - Password: `demo123`
+
+## Run in Development
+
+Run API + React together:
+
+```bash
+npm run dev
+```
+
+- React app: `http://localhost:5173`
+- API: `http://localhost:3000`
+
+## Build Frontend for Production
+
+```bash
+npm run build:web
+npm start
+```
+
+After build, Express serves React from `dist/`.
+
+## API Endpoints
+
+### Auth
+
+- `POST /api/auth/signup`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
+
+### Providers
+
+- `GET /api/providers/services`
+- `GET /api/providers?location=&service=&availableNow=&sortBy=&page=&limit=`
+- `GET /api/providers/:id`
+
+### Bookings (Protected)
+
+- `GET /api/bookings`
+- `GET /api/bookings/:id`
+- `POST /api/bookings`
+
+Example booking payload:
+
+```json
+{
+  "providerId": "mongo_object_id",
+  "address": "Flat 12, Koramangala",
+  "scheduleDate": "2026-04-30",
+  "scheduleSlot": "10:00 - 12:00",
+  "notes": "Fan wiring issue in bedroom"
+}
+```

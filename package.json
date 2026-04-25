@@ -1,18 +1,42 @@
 {
   "name": "ohoman-service-booking",
   "version": "1.0.0",
-  "description": "Mini service discovery and booking module for OhoMAN candidate assignment.",
+  "description": "Production-style service discovery and booking platform for OhoMAN.",
   "main": "server.js",
   "scripts": {
+    "seed": "node src/seed/providers.seed.js --fresh",
+    "dev:api": "nodemon server.js",
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "preview:web": "vite preview",
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "concurrently \"npm:dev:api\" \"npm:dev:web\""
   },
   "keywords": [
     "ohoman",
     "service-booking",
-    "react",
-    "node"
+    "mongodb",
+    "node",
+    "express"
   ],
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.15.1",
+    "morgan": "^1.10.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^9.1.2",
+    "nodemon": "^3.1.10",
+    "vite": "^5.4.10"
+  }
 }
