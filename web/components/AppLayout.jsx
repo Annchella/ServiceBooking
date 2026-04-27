@@ -1,5 +1,8 @@
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Topbar from "./layout/Topbar";
+import Footer from "./layout/Footer";
 
 function nextPath(pathname, search) {
   return `${pathname}${search || ""}`;
@@ -10,6 +13,21 @@ export default function AppLayout({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
 
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    const elements = document.querySelectorAll('.reveal');
+    elements.forEach(el => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
   function handleLogout() {
     logout();
     navigate("/");
@@ -19,44 +37,18 @@ export default function AppLayout({ children }) {
 
   return (
     <div className="site-shell">
-      <header className="topbar">
-        <Link className="brand" to="/">
-          <div className="brand-mark">OH</div>
-          <div className="brand-copy">
-            <strong>OhoMAN</strong>
-            <span>Professional Service Booking</span>
-          </div>
-        </Link>
+      <Topbar 
+        user={user} 
+        isAuthenticated={isAuthenticated} 
+        logout={handleLogout} 
+        redirectTarget={redirectTarget} 
+      />
 
-        <nav className="nav-links">
-          <NavLink to="/" end>
-            Discover
-          </NavLink>
-          <NavLink to="/bookings">My Bookings</NavLink>
-        </nav>
+      <main className="animate-fade">
+        {children}
+      </main>
 
-        <div className="account-zone">
-          {isAuthenticated ? (
-            <>
-              <div className="account-pill">{user?.name || "User"}</div>
-              <button type="button" className="btn btn-secondary" onClick={handleLogout}>
-                Logout
-              </button>
-            </>
-          ) : (
-            <>
-              <Link className="btn btn-secondary" to={`/login?next=${redirectTarget}`}>
-                Login
-              </Link>
-              <Link className="btn btn-primary" to={`/signup?next=${redirectTarget}`}>
-                Signup
-              </Link>
-            </>
-          )}
-        </div>
-      </header>
-
-      {children}
+      <Footer isAuthenticated={isAuthenticated} />
     </div>
   );
 }

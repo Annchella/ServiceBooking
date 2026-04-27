@@ -83,6 +83,13 @@ export default function BookingsPage() {
                   </div>
                 </div>
 
+                {booking.workerName && (
+                  <div className="worker-badge">
+                    <span className="worker-icon">👷</span>
+                    <span>Worker: <strong>{booking.workerName}</strong></span>
+                  </div>
+                )}
+
                 {booking.notes ? <p className="muted-text">Notes: {booking.notes}</p> : null}
               </article>
             ))}

@@ -92,4 +92,27 @@ router.get("/me", requireAuth, async (req, res, next) => {
   }
 });
 
+router.put("/profile", requireAuth, async (req, res, next) => {
+  try {
+    const name = String(req.body.name || "").trim();
+    const phone = String(req.body.phone || "").trim();
+    const location = String(req.body.location || "").trim();
+
+    if (!name) {
+      return res.status(400).json({ message: "Name is required." });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.user.userId,
+      { name, phone, location },
+      { new: true }
+    );
+
+    if (!user) return res.status(404).json({ message: "User not found." });
+    return res.json({ user: mapUser(user) });
+  } catch (error) {
+    return next(error);
+  }
+});
+
 module.exports = router;

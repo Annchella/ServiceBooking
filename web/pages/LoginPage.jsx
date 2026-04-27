@@ -52,55 +52,57 @@ export default function LoginPage() {
 
   return (
     <section className="auth-layout">
-      <article className="auth-card">
-        <h1>Login</h1>
-        <p>Access your account to confirm and track bookings.</p>
+      <div className="animate-scale">
+        <article className="auth-card">
+          <h1>Welcome Back</h1>
+          <p>Login to your OhoMAN account</p>
 
-        <div className="notice notice-info">
-          <span>Demo account: demo@ohoman.local / demo123</span>
-        </div>
-
-        <Notice
-          tone={notice?.tone || "info"}
-          message={notice?.message}
-          onDismiss={() => setNotice(null)}
-        />
-
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <label className="field-label" htmlFor="loginEmail">
-            Email
-          </label>
-          <input
-            id="loginEmail"
-            className="field-input"
-            type="email"
-            value={form.email}
-            onChange={event => updateField("email", event.target.value)}
+          <Notice
+            tone={notice?.tone || "info"}
+            message={notice?.message}
+            onDismiss={() => setNotice(null)}
           />
 
-          <label className="field-label" htmlFor="loginPassword">
-            Password
-          </label>
-          <input
-            id="loginPassword"
-            className="field-input"
-            type="password"
-            value={form.password}
-            onChange={event => updateField("password", event.target.value)}
-          />
+          <form className="auth-form" onSubmit={handleSubmit}>
+            <div style={{ marginBottom: "20px" }}>
+              <label className="field-label" htmlFor="loginEmail">Email Address</label>
+              <input
+                id="loginEmail"
+                className="field-input"
+                type="email"
+                placeholder="demo@ohoman.local"
+                value={form.email}
+                onChange={event => updateField("email", event.target.value)}
+              />
+            </div>
 
-          <button className="btn btn-primary btn-block" type="submit" disabled={submitting}>
-            {submitting ? "Signing in..." : "Login"}
-          </button>
-        </form>
+            <div style={{ marginBottom: "32px" }}>
+              <label className="field-label" htmlFor="loginPassword">Password</label>
+              <input
+                id="loginPassword"
+                className="field-input"
+                type="password"
+                placeholder="••••••••"
+                value={form.password}
+                onChange={event => updateField("password", event.target.value)}
+              />
+            </div>
 
-        <p className="muted-text">
-          New here?{" "}
-          <Link className="inline-link" to={`/signup?next=${encodeURIComponent(nextPath)}`}>
-            Create an account
-          </Link>
-        </p>
-      </article>
+            <button className="btn btn-primary btn-block" type="submit" disabled={submitting}>
+              {submitting ? "Authenticating..." : "Sign In"}
+            </button>
+          </form>
+
+          <div style={{ marginTop: "32px", textAlign: "center", borderTop: "var(--glass-border)", paddingTop: "24px" }}>
+            <p className="muted-text" style={{ margin: 0 }}>
+              Don't have an account?{" "}
+              <Link className="inline-link" to={`/signup?next=${encodeURIComponent(nextPath)}`} style={{ color: "var(--brand)", fontWeight: 700 }}>
+                Create Account
+              </Link>
+            </p>
+          </div>
+        </article>
+      </div>
     </section>
   );
 }

@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Api } from "../lib/api";
 import Notice from "../components/Notice";
 import ProviderCard from "../components/ProviderCard";
+import Hero from "../components/home/Hero";
+import { Features, TrustBanner } from "../components/home/HomeSections";
 
 const FALLBACK_SERVICES = ["Electrician", "Plumber", "Cleaning", "AC Repair", "Carpenter", "Painter"];
 
 export default function HomePage() {
+  const location = useLocation();
+  const queryService = new URLSearchParams(location.search).get("service");
+
   const [notice, setNotice] = useState(null);
   const [services, setServices] = useState([]);
   const [providers, setProviders] = useState([]);
@@ -17,7 +23,7 @@ export default function HomePage() {
   });
   const [filters, setFilters] = useState({
     location: "",
-    service: "",
+    service: queryService || "",
     sortBy: "distance",
     availableNow: false,
     page: 1,
@@ -82,18 +88,11 @@ export default function HomePage() {
 
   const stats = useMemo(() => {
     if (!providers.length) {
-      return {
-        count: "0",
-        rating: "-",
-        closest: "-",
-        available: "0"
-      };
+      return { count: "0", rating: "-", closest: "-", available: "0" };
     }
-
     const avg = providers.reduce((sum, item) => sum + item.rating, 0) / providers.length;
     const closest = providers.reduce((min, item) => Math.min(min, item.distanceKm), Number.POSITIVE_INFINITY);
     const available = providers.filter(item => item.availableNow).length;
-
     return {
       count: String(providers.length),
       rating: `${avg.toFixed(1)} / 5`,
@@ -122,152 +121,167 @@ export default function HomePage() {
   }
 
   return (
-    <section className="home-layout">
-      <aside className="stack-column">
-        <article className="panel-card">
-          <div className="panel-head">
-            <h2>Search Filters</h2>
-            <button type="button" className="btn btn-ghost btn-small" onClick={resetFilters}>
-              Reset
-            </button>
-          </div>
+    <section className="home-container animate-fade">
+      <Hero 
+        filters={filters} 
+        updateFilter={updateFilter} 
+        services={services} 
+        FALLBACK_SERVICES={FALLBACK_SERVICES} 
+      />
 
-          <label className="field-label" htmlFor="locationInput">
-            Location
-          </label>
-          <input
-            id="locationInput"
-            className="field-input"
-            value={filters.location}
-            onChange={event => updateFilter("location", event.target.value)}
-            placeholder="Enter locality"
-          />
-
-          <label className="field-label" htmlFor="serviceSelect">
-            Service
-          </label>
-          <select
-            id="serviceSelect"
-            className="field-input"
-            value={filters.service}
-            onChange={event => updateFilter("service", event.target.value)}
-          >
-            {(services.length ? services : FALLBACK_SERVICES).map(service => (
-              <option value={service} key={service}>
-                {service}
-              </option>
-            ))}
-          </select>
-
-          <span className="field-label">Sort By</span>
-          <div className="segmented">
-            {["distance", "rating", "price"].map(option => (
-              <button
-                type="button"
-                key={option}
-                className={filters.sortBy === option ? "active" : ""}
-                onClick={() => updateFilter("sortBy", option)}
-              >
-                {option[0].toUpperCase() + option.slice(1)}
-              </button>
-            ))}
-          </div>
-
-          <label className="checkbox-line">
-            Available now
-            <input
-              type="checkbox"
-              checked={filters.availableNow}
-              onChange={event => updateFilter("availableNow", event.target.checked)}
-            />
-          </label>
+      <div className="kpi-row">
+        <article className="kpi-card glass animate-scale">
+          <span>Active Pro's</span>
+          <strong>240+</strong>
         </article>
-
-        <article className="panel-card">
-          <h3>Workflow</h3>
-          <ul className="simple-list">
-            <li>Search by service and location.</li>
-            <li>Compare rating, distance, and price.</li>
-            <li>Open provider details and confirm booking.</li>
-            <li>Track booking lifecycle in dashboard.</li>
-          </ul>
+        <article className="kpi-card glass animate-scale">
+          <span>Success Rate</span>
+          <strong>99.4%</strong>
         </article>
-      </aside>
-
-      <section className="content-column">
-        <Notice
-          tone={notice?.tone || "info"}
-          message={notice?.message}
-          onDismiss={() => setNotice(null)}
-        />
-
-        <article className="hero-block">
-          <div className="hero-content">
-            <h1>Find Trusted Local Professionals Fast</h1>
-            <p>
-              Book verified providers with clear pricing, live availability, and a professional booking
-              workflow.
-            </p>
-          </div>
-          <img src="https://i.pinimg.com/736x/7e/d2/af/7ed2aff243fee7e0fd8e2221597fe455.jpg" alt="Professional worker" className="hero-image" />
+        <article className="kpi-card glass animate-scale">
+          <span>Avg. Response</span>
+          <strong>15 min</strong>
         </article>
+        <article className="kpi-card glass animate-scale">
+          <span>Cities</span>
+          <strong>12+</strong>
+        </article>
+      </div>
 
-        <div className="kpi-row">
-          <article className="kpi-card">
-            <span>Results</span>
-            <strong>{stats.count}</strong>
-          </article>
-          <article className="kpi-card">
-            <span>Average Rating</span>
-            <strong>{stats.rating}</strong>
-          </article>
-          <article className="kpi-card">
-            <span>Closest Provider</span>
-            <strong>{stats.closest}</strong>
-          </article>
-          <article className="kpi-card">
-            <span>Available Now</span>
-            <strong>{stats.available}</strong>
-          </article>
+      <section className="home-section reveal">
+        <div className="section-head">
+          <h2>Popular Categories</h2>
+          <p>Explore our most requested professional services</p>
         </div>
+        <div className="category-grid">
+          {[
+            { icon: "⚡", label: "Electrician" },
+            { icon: "🚰", label: "Plumber" },
+            { icon: "🧹", label: "Cleaning" },
+            { icon: "❄️", label: "AC Repair" },
+            { icon: "🔨", label: "Carpenter" },
+            { icon: "🎨", label: "Painter" }
+          ].map(cat => (
+            <div className="category-card" key={cat.label} onClick={() => updateFilter("service", cat.label)}>
+              <span className="category-icon">{cat.icon}</span>
+              <span>{cat.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        {loading ? (
-          <article className="empty-state">Loading providers...</article>
-        ) : providers.length ? (
-          <>
-            <div className="provider-grid">
-              {providers.map(provider => (
-                <ProviderCard provider={provider} key={provider._id} />
+      <div className="reveal">
+        <Features />
+      </div>
+      <div className="reveal">
+        <TrustBanner />
+      </div>
+
+      <div className="section-head reveal">
+        <h2>Available Providers</h2>
+        <p>Book a professional near you today</p>
+      </div>
+
+      <div className="home-layout reveal">
+        <aside className="stack-column">
+          <article className="panel-card glass">
+            <div className="panel-head">
+              <h2>Filters</h2>
+              <button type="button" className="btn btn-ghost btn-small" onClick={resetFilters}>
+                Reset
+              </button>
+            </div>
+
+            <label className="field-label" htmlFor="locationInput">Locality</label>
+            <input
+              id="locationInput"
+              className="field-input"
+              value={filters.location}
+              onChange={event => updateFilter("location", event.target.value)}
+              placeholder="e.g. Downtown"
+            />
+
+            <span className="field-label">Sort By</span>
+            <div className="segmented">
+              {["distance", "rating", "price"].map(option => (
+                <button
+                  type="button"
+                  key={option}
+                  className={filters.sortBy === option ? "active" : ""}
+                  onClick={() => updateFilter("sortBy", option)}
+                >
+                  {option[0].toUpperCase() + option.slice(1)}
+                </button>
               ))}
             </div>
-            <div className="pagination">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                disabled={pagination.page <= 1}
-                onClick={() => updateFilter("page", Math.max(1, pagination.page - 1))}
-              >
-                Previous
-              </button>
-              <span>
-                Page {pagination.page} of {pagination.totalPages}
-              </span>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                disabled={pagination.page >= pagination.totalPages}
-                onClick={() =>
-                  updateFilter("page", Math.min(pagination.totalPages, pagination.page + 1))
-                }
-              >
-                Next
-              </button>
+
+            <label className="checkbox-line">
+              Available now
+              <input
+                type="checkbox"
+                checked={filters.availableNow}
+                onChange={event => updateFilter("availableNow", event.target.checked)}
+              />
+            </label>
+          </article>
+        </aside>
+
+        <section className="content-column">
+          <Notice
+            tone={notice?.tone || "info"}
+            message={notice?.message}
+            onDismiss={() => setNotice(null)}
+          />
+
+          {loading ? (
+            <div className="provider-grid">
+              {[1, 2, 3, 4].map(i => (
+                <div key={i} className="provider-card skeleton" style={{ height: "280px" }}></div>
+              ))}
             </div>
-          </>
-        ) : (
-          <article className="empty-state">No providers matched your current filters.</article>
-        )}
-      </section>
+          ) : providers.length ? (
+            <>
+              <div className="provider-grid">
+                {providers.map(provider => (
+                  <ProviderCard provider={provider} key={provider._id} />
+                ))}
+              </div>
+              {pagination.totalPages > 1 && (
+                <div className="pagination glass">
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    disabled={pagination.page <= 1}
+                    onClick={() => updateFilter("page", Math.max(1, pagination.page - 1))}
+                  >
+                    Previous
+                  </button>
+                  <span className="page-info">
+                    Page <strong>{pagination.page}</strong> of {pagination.totalPages}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    disabled={pagination.page >= pagination.totalPages}
+                    onClick={() =>
+                      updateFilter("page", Math.min(pagination.totalPages, pagination.page + 1))
+                    }
+                  >
+                    Next
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <article className="empty-state glass">
+              <p>No providers matched your current filters.</p>
+              <button className="btn btn-secondary btn-small" onClick={resetFilters}>
+                Clear All Filters
+              </button>
+            </article>
+          )}
+        </section>
+      </div>
     </section>
   );
 }

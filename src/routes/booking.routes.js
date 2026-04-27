@@ -46,6 +46,7 @@ router.post("/", requireAuth, async (req, res, next) => {
     const scheduleDate = String(req.body.scheduleDate || "").trim();
     const scheduleSlot = String(req.body.scheduleSlot || "").trim();
     const notes = String(req.body.notes || "").trim();
+    const workerName = String(req.body.workerName || "").trim();
 
     if (!providerId || !address || !scheduleDate || !scheduleSlot) {
       return res.status(400).json({
@@ -65,6 +66,7 @@ router.post("/", requireAuth, async (req, res, next) => {
       user: user._id,
       provider: provider._id,
       providerName: provider.name,
+      workerName: workerName || "",
       service: provider.service,
       customerName: user.name,
       address,

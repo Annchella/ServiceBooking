@@ -18,7 +18,8 @@ const providers = [
     city: "Bangalore",
     experienceYears: 9,
     jobsCompleted: 1240,
-    description: "Switchboard repair, wiring checks, fan installation, and emergency electrical support."
+    description: "Switchboard repair, wiring checks, fan installation, and emergency electrical support.",
+    workers: ["Rajesh Kumar", "Suresh Patel", "Amit Singh"]
   },
   {
     name: "SafeWire Home Care",
@@ -32,7 +33,8 @@ const providers = [
     city: "Bangalore",
     experienceYears: 6,
     jobsCompleted: 760,
-    description: "Certified electricians for inspections, appliance points, lighting, and minor fixes."
+    description: "Certified electricians for inspections, appliance points, lighting, and minor fixes.",
+    workers: ["Vikram Sharma", "Prakash Reddy"]
   },
   {
     name: "AquaFlow Plumbing",
@@ -46,7 +48,8 @@ const providers = [
     city: "Bangalore",
     experienceYears: 8,
     jobsCompleted: 980,
-    description: "Leak repairs, tap replacement, clogged drains, bathroom fittings, and pipe maintenance."
+    description: "Leak repairs, tap replacement, clogged drains, bathroom fittings, and pipe maintenance.",
+    workers: ["Mahesh Gupta", "Ravi Kumar", "Kiran Babu"]
   },
   {
     name: "PipePulse Services",
@@ -60,7 +63,8 @@ const providers = [
     city: "Bangalore",
     experienceYears: 5,
     jobsCompleted: 610,
-    description: "Reliable plumbing support for kitchens, bathrooms, water tanks, and drainage issues."
+    description: "Reliable plumbing support for kitchens, bathrooms, water tanks, and drainage issues.",
+    workers: ["Sanjay Nayak", "Deepak Joshi"]
   },
   {
     name: "SparkleNest Cleaning",
@@ -74,7 +78,8 @@ const providers = [
     city: "Bangalore",
     experienceYears: 7,
     jobsCompleted: 845,
-    description: "Deep cleaning for homes, kitchens, bathrooms, sofa care, and move-in preparation."
+    description: "Deep cleaning for homes, kitchens, bathrooms, sofa care, and move-in preparation.",
+    workers: ["Lakshmi Devi", "Padma Sri", "Divya Rani"]
   },
   {
     name: "TidyTrail Crew",
@@ -88,7 +93,8 @@ const providers = [
     city: "Bangalore",
     experienceYears: 4,
     jobsCompleted: 515,
-    description: "Scheduled home cleaning, dusting, floor care, and sanitization services."
+    description: "Scheduled home cleaning, dusting, floor care, and sanitization services.",
+    workers: ["Anita Rao", "Sunita Sharma"]
   },
   {
     name: "CoolAir Appliance Works",
@@ -102,7 +108,8 @@ const providers = [
     city: "Bangalore",
     experienceYears: 6,
     jobsCompleted: 690,
-    description: "AC inspection, gas refill coordination, filter cleaning, cooling checks, and servicing."
+    description: "AC inspection, gas refill coordination, filter cleaning, cooling checks, and servicing.",
+    workers: ["Arun Kumar", "Naveen Chandra", "Harish Babu"]
   },
   {
     name: "QuickCare Carpentry",
@@ -116,7 +123,8 @@ const providers = [
     city: "Bangalore",
     experienceYears: 8,
     jobsCompleted: 730,
-    description: "Furniture repair, shelf installation, lock fitting, door alignment, and custom woodwork."
+    description: "Furniture repair, shelf installation, lock fitting, door alignment, and custom woodwork.",
+    workers: ["Ramesh Gowda", "Kumar Swamy", "Bhoomi Raj"]
   },
   {
     name: "Metro Paint Pros",

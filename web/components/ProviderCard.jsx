@@ -3,46 +3,48 @@ import { formatCurrency } from "../lib/format";
 
 export default function ProviderCard({ provider }) {
   return (
-    <article className="provider-card">
+    <article className="provider-card glass animate-scale">
       <div className="provider-top">
-        <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
+        <div className="provider-main-info">
           <div className="provider-avatar">
             {provider.name.charAt(0)}
           </div>
-          <div>
+          <div className="provider-title-group">
             <h3>{provider.name}</h3>
-            <span className="chip chip-service">{provider.service}</span>
+            <div className="chip-row">
+              <span className="chip chip-service">{provider.service}</span>
+              <span className={`chip ${provider.availableNow ? "chip-success" : "chip-warning"}`}>
+                {provider.availableNow ? "● Available" : "○ Busy"}
+              </span>
+            </div>
           </div>
         </div>
-        <span className={`chip ${provider.availableNow ? "chip-success" : "chip-warning"}`}>
-          {provider.availableNow ? "Available Now" : "Later Today"}
-        </span>
       </div>
 
-      <p>{provider.description}</p>
+      <p className="provider-desc">{provider.description}</p>
 
       <div className="metric-grid metric-grid-three">
         <div className="metric-tile">
-          <span>Rating</span>
-          <strong>{provider.rating} / 5</strong>
+          <span>⭐ Rating</span>
+          <strong>{provider.rating}</strong>
         </div>
         <div className="metric-tile">
-          <span>Distance</span>
+          <span>📍 Distance</span>
           <strong>{provider.distanceKm} km</strong>
         </div>
         <div className="metric-tile">
-          <span>ETA</span>
-          <strong>{provider.etaMinutes} min</strong>
+          <span>⏱️ ETA</span>
+          <strong>{provider.etaMinutes}m</strong>
         </div>
       </div>
 
       <div className="provider-footer">
         <div className="price-stack">
-          <span>Starting at</span>
-          <strong>{formatCurrency(provider.price)}</strong>
+          <span className="price-label">Starts from</span>
+          <strong className="price-value">{formatCurrency(provider.price)}</strong>
         </div>
         <Link className="btn btn-primary" to={`/provider/${provider._id}`}>
-          View & Book
+          View Details
         </Link>
       </div>
     </article>

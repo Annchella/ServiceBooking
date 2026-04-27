@@ -62,82 +62,93 @@ export default function SignupPage() {
 
   return (
     <section className="auth-layout">
-      <article className="auth-card">
-        <h1>Create Account</h1>
-        <p>Sign up to book trusted local providers and manage your services.</p>
+      <div className="animate-scale">
+        <article className="auth-card" style={{ maxWidth: "500px" }}>
+          <h1>Join OhoMAN</h1>
+          <p>Create an account to book top-rated professionals.</p>
 
-        <Notice
-          tone={notice?.tone || "info"}
-          message={notice?.message}
-          onDismiss={() => setNotice(null)}
-        />
-
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <label className="field-label" htmlFor="signupName">
-            Full Name
-          </label>
-          <input
-            id="signupName"
-            className="field-input"
-            value={form.name}
-            onChange={event => updateField("name", event.target.value)}
+          <Notice
+            tone={notice?.tone || "info"}
+            message={notice?.message}
+            onDismiss={() => setNotice(null)}
           />
 
-          <label className="field-label" htmlFor="signupEmail">
-            Email
-          </label>
-          <input
-            id="signupEmail"
-            className="field-input"
-            type="email"
-            value={form.email}
-            onChange={event => updateField("email", event.target.value)}
-          />
+          <form className="auth-form" onSubmit={handleSubmit}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "20px" }}>
+              <div>
+                <label className="field-label" htmlFor="signupName">Full Name</label>
+                <input
+                  id="signupName"
+                  className="field-input"
+                  placeholder="John Doe"
+                  value={form.name}
+                  onChange={event => updateField("name", event.target.value)}
+                />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="signupEmail">Email</label>
+                <input
+                  id="signupEmail"
+                  className="field-input"
+                  type="email"
+                  placeholder="john@example.com"
+                  value={form.email}
+                  onChange={event => updateField("email", event.target.value)}
+                />
+              </div>
+            </div>
 
-          <label className="field-label" htmlFor="signupPhone">
-            Phone
-          </label>
-          <input
-            id="signupPhone"
-            className="field-input"
-            type="tel"
-            value={form.phone}
-            onChange={event => updateField("phone", event.target.value)}
-          />
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "20px" }}>
+              <div>
+                <label className="field-label" htmlFor="signupPhone">Phone</label>
+                <input
+                  id="signupPhone"
+                  className="field-input"
+                  type="tel"
+                  placeholder="+1 234..."
+                  value={form.phone}
+                  onChange={event => updateField("phone", event.target.value)}
+                />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="signupLocation">Location</label>
+                <input
+                  id="signupLocation"
+                  className="field-input"
+                  placeholder="Koramangala"
+                  value={form.location}
+                  onChange={event => updateField("location", event.target.value)}
+                />
+              </div>
+            </div>
 
-          <label className="field-label" htmlFor="signupLocation">
-            Location
-          </label>
-          <input
-            id="signupLocation"
-            className="field-input"
-            value={form.location}
-            onChange={event => updateField("location", event.target.value)}
-          />
+            <div style={{ marginBottom: "32px" }}>
+              <label className="field-label" htmlFor="signupPassword">Create Password</label>
+              <input
+                id="signupPassword"
+                className="field-input"
+                type="password"
+                placeholder="••••••••"
+                value={form.password}
+                onChange={event => updateField("password", event.target.value)}
+              />
+            </div>
 
-          <label className="field-label" htmlFor="signupPassword">
-            Password
-          </label>
-          <input
-            id="signupPassword"
-            className="field-input"
-            type="password"
-            value={form.password}
-            onChange={event => updateField("password", event.target.value)}
-          />
+            <button className="btn btn-primary btn-block btn-lg" type="submit" disabled={submitting}>
+              {submitting ? "Creating Account..." : "Join the Community"}
+            </button>
+          </form>
 
-          <button className="btn btn-primary btn-block" type="submit" disabled={submitting}>
-            {submitting ? "Creating..." : "Create Account"}
-          </button>
-        </form>
-
-        <p className="muted-text">
-          Already have an account?{" "}
-          <Link className="inline-link" to={`/login?next=${encodeURIComponent(nextPath)}`}>
-            Login
-          </Link>
-        </p>
-      </article>
+          <div style={{ marginTop: "32px", textAlign: "center", borderTop: "var(--glass-border)", paddingTop: "24px" }}>
+            <p className="muted-text" style={{ margin: 0 }}>
+              Already a member?{" "}
+              <Link className="inline-link" to={`/login?next=${encodeURIComponent(nextPath)}`} style={{ color: "var(--brand)", fontWeight: 700 }}>
+                Log In
+              </Link>
+            </p>
+          </div>
+        </article>
+      </div>
     </section>
   );
 }

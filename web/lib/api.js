@@ -97,5 +97,12 @@ export const Api = {
     return request(`/api/bookings${query ? `?${query}` : ""}`, {
       auth: true
     });
+  },
+  updateProfile(payload) {
+    return request("/api/auth/profile", {
+      method: "PUT",
+      body: payload,
+      auth: true
+    });
   }
 };

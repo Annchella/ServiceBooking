@@ -13,7 +13,8 @@ const providerSchema = new mongoose.Schema(
     city: { type: String, required: true, trim: true, index: true },
     description: { type: String, required: true, trim: true },
     experienceYears: { type: Number, default: 1 },
-    jobsCompleted: { type: Number, default: 0 }
+    jobsCompleted: { type: Number, default: 0 },
+    workers: { type: [String], default: [] }
   },
   {
     timestamps: true
