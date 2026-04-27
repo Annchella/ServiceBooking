@@ -75,8 +75,6 @@ Start both the backend API and the Vite frontend concurrently:
 npm run dev
 ```
 
-- **Frontend (React):** [http://localhost:5173](http://localhost:5173)
-- **Backend (API):** [http://localhost:3000](http://localhost:3000)
 
 ---
 
