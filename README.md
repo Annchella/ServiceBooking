@@ -1,126 +1,155 @@
-# OhoMAN Service Booking Platform
+<div align="center">
+  <br />
+  <h1>✨ OhoMAN Service Booking Platform</h1>
+  <p>
+    <strong>A production-ready, full-stack service discovery and booking application.</strong>
+  </p>
+  <p>
+    <img alt="React" src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
+    <img alt="Node.js" src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
+    <img alt="Express" src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" />
+    <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white" />
+  </p>
+</div>
 
-Production-style full-stack implementation for OhoMAN with a React frontend and Node.js + MongoDB backend.
+---
 
-## Stack
+## 🌟 Overview
 
-- Frontend: React (Vite), React Router
-- Backend: Node.js, Express
-- Database: MongoDB, Mongoose
-- Auth: JWT + bcrypt
+The **OhoMAN Service Booking Platform** is a premium, modern web application designed for seamless service discovery. Whether you need an electrician, a plumber, or a cleaner, OhoMAN connects you with top-rated professionals in your area.
 
-## Features
+### ✨ Key Features
 
-- Service discovery by location and category
-- Sort by distance, rating, or price
-- "Available now" filter
-- Provider details page
-- Booking form with date, slot, address, and notes
-- User signup/login
-- Protected "My Bookings" dashboard with status filter
+- **🔍 Smart Discovery:** Filter services by location and category.
+- **⚡ Real-time Availability:** Toggle the "Available now" filter for urgent needs.
+- **📊 Advanced Sorting:** Sort professionals by distance, rating, or price.
+- **📅 Secure Booking:** Integrated booking form capturing schedule, location, and specific notes.
+- **🔒 Authentication:** Fully secure JWT-based user authentication system.
+- **📋 Dashboard:** Track and manage your service bookings with ease.
 
-## Project Structure
+---
 
-```text
-.
-├── web/                         # React frontend source
-│   ├── components/
-│   ├── context/
-│   ├── lib/
-│   ├── pages/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── styles.css
-├── src/                         # Express + MongoDB backend source
-│   ├── config/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── seed/
-│   └── utils/
-├── index.html                   # Vite entry
-├── server.js                    # API server + production static serving
-├── vite.config.mjs
-├── .env.example
-└── package.json
+## 🚀 Quick Start
+
+### 1. Prerequisites
+
+Make sure you have [Node.js](https://nodejs.org/) and [MongoDB](https://www.mongodb.com/) installed on your machine.
+
+### 2. Installation
+
+Clone the repository and install the dependencies:
+
+```bash
+git clone <repository-url>
+cd ohoman-service-booking
+npm install
 ```
 
-## Environment
+### 3. Environment Variables
 
-Create `.env` from `.env.example`:
+Create a `.env` file in the root directory. You can use the provided `.env.example` as a template:
 
 ```env
 PORT=3000
 MONGODB_URI=mongodb://127.0.0.1:27017/ohoman_service_booking
-JWT_SECRET=replace-with-a-long-random-secret
+JWT_SECRET=your_super_secret_jwt_key_here
 ```
 
-## Install
+### 4. Seed the Database
 
-```bash
-npm install
-```
-
-## Seed Data
+Populate your database with sample providers and a demo user to get started quickly:
 
 ```bash
 npm run seed
 ```
 
-Seeds:
-- Provider catalog
-- Demo user:
-  - Email: `demo@ohoman.local`
-  - Password: `demo123`
+**Demo User Credentials:**
+- **Email:** `demo@ohoman.local`
+- **Password:** `demo123`
 
-## Run in Development
+### 5. Run the Application
 
-Run API + React together:
+Start both the backend API and the Vite frontend concurrently:
 
 ```bash
 npm run dev
 ```
 
-- React app: `http://localhost:5173`
-- API: `http://localhost:3000`
+- **Frontend (React):** [http://localhost:5173](http://localhost:5173)
+- **Backend (API):** [http://localhost:3000](http://localhost:3000)
 
-## Build Frontend for Production
+---
 
-```bash
-npm run build:web
-npm start
+## 🏗️ Project Architecture
+
+A clean separation of concerns for maintainability and scalability.
+
+```text
+.
+├── web/                         # React Frontend (Vite)
+│   ├── components/              # Reusable UI components
+│   ├── context/                 # React Context (Auth, etc.)
+│   ├── lib/                     # API clients & utilities
+│   ├── pages/                   # Application routes
+│   └── styles/                  # Global CSS & Design System
+├── src/                         # Node.js + Express Backend
+│   ├── config/                  # Database & environment config
+│   ├── middleware/              # Auth & error handlers
+│   ├── models/                  # Mongoose schemas
+│   ├── routes/                  # API endpoints
+│   ├── seed/                    # Database seeding scripts
+│   └── utils/                   # Helper functions
+├── server.js                    # Express Server Entry Point
+└── package.json
 ```
 
-After build, Express serves React from `dist/`.
+---
 
-## API Endpoints
+## 🔌 API Reference
 
-### Auth
+### 🔐 Authentication (`/api/auth`)
+- `POST /signup` - Register a new account
+- `POST /login` - Authenticate and receive JWT
+- `GET /me` - Retrieve current user profile (Protected)
 
-- `POST /api/auth/signup`
-- `POST /api/auth/login`
-- `GET /api/auth/me`
+### 🛠️ Providers (`/api/providers`)
+- `GET /services` - List all available service categories
+- `GET /` - Search providers (Accepts query params: `location`, `service`, `availableNow`, `sortBy`, `page`, `limit`)
+- `GET /:id` - Get details for a specific provider
 
-### Providers
+### 📅 Bookings (`/api/bookings`) - *Protected Routes*
+- `GET /` - List user's bookings
+- `GET /:id` - Get booking details
+- `POST /` - Create a new booking
 
-- `GET /api/providers/services`
-- `GET /api/providers?location=&service=&availableNow=&sortBy=&page=&limit=`
-- `GET /api/providers/:id`
-
-### Bookings (Protected)
-
-- `GET /api/bookings`
-- `GET /api/bookings/:id`
-- `POST /api/bookings`
-
-Example booking payload:
-
+**Example Booking Payload:**
 ```json
 {
-  "providerId": "mongo_object_id",
+  "providerId": "64b1c2d3e4f5...",
   "address": "Flat 12, Koramangala",
   "scheduleDate": "2026-04-30",
-  "scheduleSlot": "10:00 - 12:00",
+  "scheduleSlot": "Morning",
   "notes": "Fan wiring issue in bedroom"
 }
 ```
+
+---
+
+## 🛠️ Building for Production
+
+Compile the React frontend into static assets:
+
+```bash
+npm run build:web
+```
+
+Start the production server (Express will automatically serve the static files from the `dist/` folder):
+
+```bash
+npm start
+```
+
+---
+
+<div align="center">
+</div>

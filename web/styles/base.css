@@ -29,9 +29,9 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Outfit', sans-serif;
   color: var(--ink);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
@@ -64,11 +64,12 @@ button {
 
 .glass {
   background: var(--surface);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid var(--line);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: var(--glass-border);
   box-shadow: var(--shadow-soft);
   border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
 }
 
 @keyframes fadeIn { 
@@ -115,6 +116,10 @@ button {
 
 .animate-scale { 
   animation: scaleUp var(--transition-normal) ease-out forwards; 
+}
+
+.reveal {
+  animation: slideUp var(--transition-normal) ease-out both;
 }
 
 .spinner {

@@ -4,7 +4,7 @@ import { Api } from "../lib/api";
 import Notice from "../components/Notice";
 import ProviderCard from "../components/ProviderCard";
 import Hero from "../components/home/Hero";
-import { Features, TrustBanner } from "../components/home/HomeSections";
+import { Features } from "../components/home/HomeSections";
 
 const FALLBACK_SERVICES = ["Electrician", "Plumber", "Cleaning", "AC Repair", "Carpenter", "Painter"];
 
@@ -173,9 +173,7 @@ export default function HomePage() {
       <div className="reveal">
         <Features />
       </div>
-      <div className="reveal">
-        <TrustBanner />
-      </div>
+
 
       <div className="section-head reveal">
         <h2>Available Providers</h2>

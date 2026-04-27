@@ -1,23 +1,4 @@
-export function TrustBanner() {
-  return (
-    <section className="trust-banner animate-scale">
-      <div className="trust-grid">
-        <div className="trust-item">
-          <h3>50k+</h3>
-          <p>Happy Customers</p>
-        </div>
-        <div className="trust-item">
-          <h3>15k+</h3>
-          <p>Verified Providers</p>
-        </div>
-        <div className="trust-item">
-          <h3>4.8/5</h3>
-          <p>Average Rating</p>
-        </div>
-      </div>
-    </section>
-  );
-}
+
 
 export function Features() {
   return (

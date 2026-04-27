@@ -1,41 +1,58 @@
 :root {
-  --bg: #fafbfc;
+  /* Pristine Light Backgrounds */
+  --bg: #f8fafc;
   --surface: rgba(255, 255, 255, 0.85);
   --surface-solid: #ffffff;
-  --surface-soft: rgba(248, 250, 252, 0.8);
-  --surface-hover: rgba(255, 255, 255, 0.98);
+  --surface-soft: rgba(255, 255, 255, 0.6);
+  --surface-hover: rgba(255, 255, 255, 0.95);
+  
+  /* Ink & Typography */
   --ink: #0f172a;
   --ink-muted: #475569;
   --ink-subtle: #94a3b8;
-  --line: rgba(203, 213, 225, 0.6);
-  --brand: #6366f1;
-  --brand-strong: #4f46e5;
-  --brand-soft: rgba(99, 102, 241, 0.1);
+  --line: rgba(226, 232, 240, 0.8);
+  
+  /* Vibrant Accents */
+  --brand: #4f46e5;
+  --brand-strong: #4338ca;
+  --brand-soft: rgba(79, 70, 229, 0.08);
   --brand-light: #818cf8;
+  --brand-glow: rgba(79, 70, 229, 0.4);
+  
   --accent: #f43f5e;
   --accent-soft: rgba(244, 63, 94, 0.1);
   --success: #10b981;
-  --success-soft: rgba(16, 185, 129, 0.12);
+  --success-soft: rgba(16, 185, 129, 0.1);
   --warning: #f59e0b;
-  --warning-soft: rgba(245, 158, 11, 0.12);
+  --warning-soft: rgba(245, 158, 11, 0.1);
   --info: #0ea5e9;
-  --info-soft: rgba(14, 165, 233, 0.12);
+  --info-soft: rgba(14, 165, 233, 0.1);
   --danger: #ef4444;
-  --danger-soft: rgba(239, 68, 68, 0.12);
-  --shadow-glow: 0 20px 40px -10px rgba(99, 102, 241, 0.4);
-  --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
-  --shadow-mid: 0 12px 30px -4px rgba(15, 23, 42, 0.12);
-  --shadow-deep: 0 30px 60px -12px rgba(0, 0, 0, 0.15);
-  --glow: 0 0 40px rgba(99, 102, 241, 0.35);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.12);
-  --glass-border-bright: 1px solid rgba(255, 255, 255, 0.25);
-  --ambient-1: radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 50%);
-  --ambient-2: radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);
-  --ambient-3: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.06) 0%, transparent 60%);
+  --danger-soft: rgba(239, 68, 68, 0.1);
+  
+  /* Ultra-Premium Shadows */
+  --shadow-glow: 0 20px 40px -10px var(--brand-glow);
+  --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.03);
+  --shadow-mid: 0 128px 30px -4px rgba(15, 23, 42, 0.06);
+  --shadow-deep: 0 30px 60px -12px rgba(15, 23, 42, 0.1);
+  --glow: 0 0 40px var(--brand-glow);
+  
+  /* Glassmorphism Borders */
+  --glass-border: 1px solid rgba(255, 255, 255, 0.8);
+  --glass-border-bright: 1px solid rgba(255, 255, 255, 1);
+  
+  /* Warm/Cool Ambient Meshes for Light Mode */
+  --ambient-1: radial-gradient(circle at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 50%);
+  --ambient-2: radial-gradient(circle at 100% 100%, rgba(244, 63, 94, 0.04) 0%, transparent 50%);
+  --ambient-3: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.03) 0%, transparent 60%);
+  
+  /* Rounded Corners */
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 32px;
   --radius-full: 9999px;
+  
+  /* Silky Smooth Transitions */
   --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);

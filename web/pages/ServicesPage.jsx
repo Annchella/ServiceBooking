@@ -58,40 +58,43 @@ export default function ServicesPage() {
   }
 
   return (
-    <section className="services-layout animate-fade" style={{ padding: "40px 0" }}>
+    <section className="services-page animate-fade">
       <Notice
         tone={notice?.tone || "info"}
         message={notice?.message}
         onDismiss={() => setNotice(null)}
       />
 
-      <div className="section-head" style={{ marginBottom: "60px" }}>
-        <h1 style={{ fontSize: "3.5rem" }}>Our Expertise</h1>
-        <p>Professional home services tailored to your needs</p>
+      <div className="page-header reveal">
+        <h1 className="display-text">Our Expertise</h1>
+        <p className="lead-text">Professional home services tailored to your needs</p>
       </div>
 
       {loading ? (
-        <article className="empty-state glass" style={{ minHeight: "300px" }}>
-          <div className="spinner"></div>
-          <p>Loading our catalog...</p>
-        </article>
+        <div className="service-grid">
+          {[1, 2, 3, 4, 5, 6].map(i => (
+            <div key={i} className="service-card skeleton" style={{ height: "240px" }}></div>
+          ))}
+        </div>
       ) : services.length > 0 ? (
-        <div className="category-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "32px" }}>
-          {services.map(service => (
+        <div className="service-grid">
+          {services.map((service, index) => (
             <Link 
               key={service} 
               to={`/providers?service=${encodeURIComponent(service)}`}
-              className="feature-item animate-scale"
-              style={{ textDecoration: "none", color: "inherit" }}
+              className="service-card glass animate-slide"
+              style={{ animationDelay: `${index * 0.05}s` }}
             >
-              <div className="feature-icon" style={{ fontSize: "2rem" }}>
+              <div className="service-icon">
                 {getIcon(service)}
               </div>
-              <h4 style={{ fontSize: "1.5rem", marginBottom: "8px" }}>{service}</h4>
-              <p style={{ marginBottom: "20px" }}>{getDescription(service)}</p>
-              <span className="btn btn-ghost btn-small btn-block">
-                View Providers
-              </span>
+              <div className="service-content">
+                <h3>{service}</h3>
+                <p>{getDescription(service)}</p>
+              </div>
+              <div className="service-footer">
+                <span className="text-link">Explore Providers →</span>
+              </div>
             </Link>
           ))}
         </div>
@@ -101,14 +104,14 @@ export default function ServicesPage() {
         </article>
       )}
 
-      <div className="trust-banner" style={{ marginTop: "100px" }}>
-        <h2>Need Custom Assistance?</h2>
-        <p>Our specialists are ready to help you with any custom request.</p>
-        <div style={{ marginTop: "32px" }}>
-          <button className="btn btn-secondary btn-lg" onClick={() => window.open('tel:+1234567890')}>
-            📞 Call Support
-          </button>
+      <div className="cta-banner glass animate-scale">
+        <div className="cta-content">
+          <h2>Need Custom Assistance?</h2>
+          <p>Our specialists are ready to help you with any custom request.</p>
         </div>
+        <button className="btn btn-primary" onClick={() => window.open('tel:+1234567890')}>
+          📞 Contact Support
+        </button>
       </div>
     </section>
   );

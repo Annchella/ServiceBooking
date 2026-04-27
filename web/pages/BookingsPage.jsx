@@ -33,17 +33,19 @@ export default function BookingsPage() {
   }, [status]);
 
   return (
-    <section className="bookings-layout">
-      <article className="panel-card">
+    <section className="bookings-layout animate-slide">
+      <article className="panel-card glass">
         <div className="panel-head">
-          <h2>My Bookings</h2>
-          <select className="field-input compact-select" value={status} onChange={e => setStatus(e.target.value)}>
-            <option value="">All Status</option>
-            <option value="Confirmed">Confirmed</option>
-            <option value="In Progress">In Progress</option>
-            <option value="Completed">Completed</option>
-            <option value="Cancelled">Cancelled</option>
-          </select>
+          <h1 className="h2">My Bookings</h1>
+          <div className="filter-group">
+            <select className="field-input compact-select" value={status} onChange={e => setStatus(e.target.value)}>
+              <option value="">All Status</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
         </div>
 
         <Notice
@@ -56,41 +58,47 @@ export default function BookingsPage() {
           <article className="empty-state">Loading bookings...</article>
         ) : bookings.length ? (
           <div className="booking-grid">
-            {bookings.map(booking => (
-              <article className="booking-card" key={booking._id}>
+            {bookings.map((booking, index) => (
+              <article className="booking-card animate-slide" key={booking._id} style={{ animationDelay: `${index * 0.05}s` }}>
                 <div className="booking-header">
-                  <div>
+                  <div className="booking-title">
                     <h3>{booking.providerName}</h3>
-                    <p>{booking.service}</p>
+                    <span className="chip chip-service">{booking.service}</span>
                   </div>
                   <span className={`chip chip-${statusTone(booking.status)}`}>{booking.status}</span>
                 </div>
 
-                <div className="metric-grid metric-grid-three">
+                <div className="metric-grid">
                   <div className="metric-tile">
-                    <span>Schedule</span>
+                    <span>📅 Schedule</span>
                     <strong>{booking.scheduleDate}</strong>
-                    <span>{booking.scheduleSlot}</span>
+                    <p className="muted-text">{booking.scheduleSlot}</p>
                   </div>
                   <div className="metric-tile">
-                    <span>Total Price</span>
+                    <span>💳 Payment</span>
                     <strong>{formatCurrency(booking.totalPrice)}</strong>
-                    <span>{formatDateTime(booking.createdAt)}</span>
+                    <p className="muted-text">Booked on {formatDateTime(booking.createdAt)}</p>
                   </div>
                   <div className="metric-tile">
-                    <span>Address</span>
+                    <span>📍 Address</span>
                     <strong>{booking.address}</strong>
                   </div>
                 </div>
 
-                {booking.workerName && (
-                  <div className="worker-badge">
-                    <span className="worker-icon">👷</span>
-                    <span>Worker: <strong>{booking.workerName}</strong></span>
-                  </div>
-                )}
-
-                {booking.notes ? <p className="muted-text">Notes: {booking.notes}</p> : null}
+                <div className="booking-footer">
+                  {booking.workerName && (
+                    <div className="worker-badge">
+                      <span className="worker-icon">👷</span>
+                      <span>Assigned: <strong>{booking.workerName}</strong></span>
+                    </div>
+                  )}
+                  {booking.notes && (
+                    <div className="notes-box">
+                      <span className="muted-text">Notes:</span>
+                      <p>{booking.notes}</p>
+                    </div>
+                  )}
+                </div>
               </article>
             ))}
           </div>
